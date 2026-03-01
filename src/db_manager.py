@@ -1,12 +1,12 @@
 import psycopg2
 from typing import List, Dict, Any, Optional
-from config import DB_CONFIG
+from .config import DB_CONFIG
 import logging
 
 logger = logging.getLogger(__name__)
 
-# class DBManager:
-#     def __init__(self):
+
+
 class DBManager:
     def __init__(self, connection, api_client=None):
         self.conn = connection
@@ -37,7 +37,6 @@ class DBManager:
         if self.conn:
             self.conn.close()
             logger.info("Соединение с БД закрыто")
-
 
     def get_all_vacancies(self) -> List[Dict[str, Any]]:
         """
@@ -173,7 +172,6 @@ class DBManager:
         except psycopg2.Error as e:
             logger.error(f"Ошибка при поиске по ключевому слову '{keyword}': {e}")
             return []
-
 
     def save_employers(self, vacancies_data: List[Dict]) -> None:
         saved_count = 0

@@ -1,4 +1,4 @@
-from api_module import HHAPI
+from src.api_module import HHAPI
 
 # Создаем экземпляр API
 api = HHAPI()

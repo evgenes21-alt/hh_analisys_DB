@@ -115,18 +115,18 @@ class HHAPI:
             return None
 
 
-def get_vacancies_by_employer(self, employer_id):
-    """Получение вакансий конкретного работодателя"""
-    params = {'employer_id': employer_id}
-    try:
-        response = requests.get(f"{self.base_url}/vacancies", params=params)
-        response.encoding = 'utf-8'
-        if response.status_code == 200:
-            data = response.json()
-            return data.get('items', [])
-        else:
-            logger.error(f"API вернул код: {response.status_code} для работодателя {employer_id}")
+    def get_vacancies_by_employer(self, employer_id):
+        """Получение вакансий конкретного работодателя"""
+        params = {'employer_id': employer_id}
+        try:
+            response = requests.get(f"{self.base_url}/vacancies", params=params)
+            response.encoding = 'utf-8'
+            if response.status_code == 200:
+                data = response.json()
+                return data.get('items', [])
+            else:
+                logger.error(f"API вернул код: {response.status_code} для работодателя {employer_id}")
+                return None
+        except Exception as e:
+            logger.error(f"Ошибка запроса для работодателя {employer_id}: {e}")
             return None
-    except Exception as e:
-        logger.error(f"Ошибка запроса для работодателя {employer_id}: {e}")
-        return None
